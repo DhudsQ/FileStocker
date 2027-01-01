@@ -11,15 +11,17 @@ class Folder:
         if not self.path.is_dir():
             raise ValueError("La ruta es un archivo exacto")
         self.name=self.get_name()
-        self.files=self.extract_files()
+        self.content=self.extract_content()
 
     def get_name(self):
         return self.path.name
-    def extract_files(self):
+    def extract_content(self):
         temp=[]
         for entry in self.path.iterdir():
             if entry.is_file():
                 f=File(entry)
                 temp.append(f)    
-            
+            if entry.is_dir():
+                f=Folder(entry)
+                temp.append(f)
         return temp
